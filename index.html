@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYGGE Centro de Fisioterapia y Pilates | Zaragoza</title>
+  <meta name="description" content="HYGGE Centro de Fisioterapia y Pilates en Zaragoza. Tratamientos personalizados, Pilates terapéutico y clases en grupos reducidos con Olga.">
+  <meta property="og:title" content="HYGGE Centro de Fisioterapia y Pilates | Zaragoza">
+  <meta property="og:description" content="Recupera tu bienestar. Fisioterapia y Pilates de calidad en Zaragoza.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #20B2AA;
+      --teal-dark: #178a84;
+      --teal-glow: rgba(32,178,170,.25);
+      --black: #0A0A0A;
+      --dark: #1F1F1F;
+      --dark2: #141414;
+      --white: #FFFFFF;
+      --off-white: rgba(255,255,255,.85);
+      --muted: rgba(255,255,255,.55);
+      --gray-light: #F5F5F5;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--white); background: var(--black); overflow-x: hidden; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* SHARED */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 24px; }
+    .section-eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; text-align: center; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--white); text-align: center; line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { font-size: .95rem; color: var(--muted); text-align: center; max-width: 520px; margin: 0 auto 48px; line-height: 1.7; }
+    .section-divider { width: 60px; height: 2px; background: var(--teal); margin: 0 auto 48px; border-radius: 2px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: 50px; font-family: var(--sans); font-size: .85rem; font-weight: 600; letter-spacing: .5px; text-decoration: none; cursor: pointer; border: none; transition: all .25s ease; }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px var(--teal-glow); }
+    .btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+    .btn-outline:hover { background: var(--teal); color: var(--white); }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,.97); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--teal);
+      padding: 0 32px; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 52px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--off-white); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta { display: flex; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all .3s; }
+    .hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+      background: var(--black); z-index: 999; flex-direction: column;
+      align-items: center; justify-content: center; gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--white); text-decoration: none; letter-spacing: 2px; transition: color .2s; }
+    .mobile-menu a:hover { color: var(--teal); }
+
+    /* HERO */
+    .hero {
+      position: relative; width: 100%; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--black); padding: 0;
+    }
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(10,10,10,.85) 0%, rgba(32,178,170,.2) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center; color: var(--white);
+      padding: 0 24px; max-width: 800px;
+    }
+    .hero-eyebrow { font-size: .72rem; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; animation: fadeUp .8s ease .2s both; }
+    .hero-title { font-family: var(--serif); font-size: clamp(3.2rem, 8vw, 6.5rem); font-weight: 300; line-height: 1.05; letter-spacing: 3px; margin-bottom: 20px; animation: fadeUp .8s ease .4s both; color: #fff; text-shadow: 0 0 60px rgba(32,178,170,.3); }
+    .hero-title em { font-style: italic; color: var(--teal); }
+    .hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.9); letter-spacing: .5px; margin-bottom: 10px; animation: fadeUp .8s ease .55s both; }
+    .hero-tag { font-size: .8rem; color: rgba(255,255,255,.5); letter-spacing: 2px; margin-bottom: 44px; animation: fadeUp .8s ease .65s both; }
+    .hero-btn { animation: fadeUp .8s ease .8s both; }
+    .hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 2; line-height: 0; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* SERVICIOS — fondo negro */
+    #servicios { background: var(--black); }
+    .servicios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .servicio-card {
+      background: var(--dark); border: 1.5px solid rgba(32,178,170,.25);
+      border-radius: 20px; padding: 40px 32px;
+      transition: all .3s ease;
+    }
+    .servicio-card:hover { background: var(--teal); transform: translateY(-6px); box-shadow: 0 20px 48px rgba(32,178,170,.3); border-color: var(--teal); }
+    .servicio-card:hover .servicio-icon,
+    .servicio-card:hover .servicio-title,
+    .servicio-card:hover .servicio-desc,
+    .servicio-card:hover .servicio-link { color: var(--white); }
+    .servicio-card:hover .servicio-link { border-color: rgba(255,255,255,.6); }
+    .servicio-icon { font-size: 2rem; margin-bottom: 20px; display: block; color: var(--teal); transition: color .3s; }
+    .servicio-title { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; color: var(--teal); margin-bottom: 12px; transition: color .3s; }
+    .servicio-desc { font-size: .9rem; color: var(--muted); line-height: 1.75; margin-bottom: 24px; transition: color .3s; }
+    .servicio-link { font-size: .78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--teal); padding-bottom: 2px; transition: all .3s; }
+
+    /* NUESTRO EQUIPO — fondo blanco */
+    #equipo { background: var(--white); }
+    #equipo .section-title { color: var(--teal); }
+    #equipo .section-sub { color: #555; }
+    .equipo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 1000px; margin: 0 auto; }
+    .equipo-img-wrap { flex-shrink: 0; }
+    .equipo-img { width: 100%; border-radius: 16px; object-fit: cover; aspect-ratio: 3/4; display: block; box-shadow: 0 24px 64px rgba(32,178,170,.15); }
+    .equipo-content .section-eyebrow { text-align: left; }
+    .equipo-content .section-title { text-align: left; }
+    .equipo-content .section-divider { margin: 0 0 28px; }
+    .equipo-content p { font-size: .95rem; color: #555; line-height: 1.85; margin-bottom: 20px; }
+    .equipo-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .equipo-badge { background: var(--gray-light); border: 1.5px solid rgba(32,178,170,.3); border-radius: 50px; padding: 8px 18px; font-size: .78rem; font-weight: 600; color: var(--teal); }
+    @media (max-width: 900px) { .equipo-grid { grid-template-columns: 1fr; gap: 40px; } .equipo-img { aspect-ratio: 4/3; } }
+
+    /* EL CENTRO — fondo negro */
+    #centro { background: var(--black); }
+    .centro-inner { max-width: 900px; margin: 0 auto; }
+    .centro-img { width: 100%; border-radius: 20px; object-fit: cover; max-height: 500px; margin-top: 16px; box-shadow: 0 20px 60px rgba(32,178,170,.1); display: block; }
+    .centro-text { font-size: .97rem; color: var(--muted); line-height: 1.85; text-align: center; max-width: 700px; margin: 32px auto 0; }
+
+    /* HORARIOS — fondo blanco */
+    #horarios { background: var(--white); }
+    #horarios .section-eyebrow { color: var(--teal); }
+    #horarios .section-title { color: var(--teal); }
+    #horarios .section-sub { color: #555; }
+    #horarios .horarios-info { color: #555; background: rgba(32,178,170,.07); border-color: rgba(32,178,170,.2); }
+    #horarios .horarios-box { background: var(--white); border-color: rgba(32,178,170,.2); }
+    #horarios .horarios-row:nth-child(odd) { background: var(--white); }
+    #horarios .horarios-row:nth-child(even) { background: #F5F5F5; }
+    #horarios .horarios-dia { color: var(--black); }
+    #horarios .horarios-row { border-bottom-color: rgba(32,178,170,.15); }
+    #horarios .horarios-note p { color: var(--teal); }
+    .horarios-box { max-width: 600px; margin: 0 auto; background: var(--dark); border-radius: 20px; padding: 48px; box-shadow: 0 4px 24px rgba(0,0,0,.4); border: 1.5px solid rgba(32,178,170,.2); }
+    .horarios-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(32,178,170,.12); }
+    .horarios-row:nth-child(odd) { background: transparent; }
+    .horarios-row:last-child { border-bottom: none; }
+    .horarios-dia { font-weight: 600; color: var(--white); font-size: .92rem; }
+    .horarios-hora { color: var(--teal); font-size: .9rem; font-weight: 500; }
+    .horarios-note { text-align: center; margin-top: 32px; }
+    .horarios-note p { font-size: .82rem; color: var(--teal); font-weight: 500; letter-spacing: .5px; line-height: 1.9; }
+    .horarios-info { text-align: center; font-size: .88rem; color: var(--muted); margin-bottom: 32px; background: rgba(32,178,170,.08); border-radius: 12px; padding: 16px 24px; max-width: 500px; margin-left: auto; margin-right: auto; border: 1px solid rgba(32,178,170,.2); }
+
+    /* RESEÑAS — fondo negro */
+    #resenas { background: var(--black); overflow: hidden; }
+    .resenas-track-wrap { overflow: hidden; margin-top: 16px; position: relative; }
+    .resenas-track-wrap::before,
+    .resenas-track-wrap::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none;
+    }
+    .resenas-track-wrap::before { left: 0; background: linear-gradient(to right, var(--black), transparent); }
+    .resenas-track-wrap::after { right: 0; background: linear-gradient(to left, var(--black), transparent); }
+    .resenas-track { display: flex; gap: 24px; width: max-content; animation: scroll-track 50s linear infinite; }
+    .resenas-track:hover { animation-play-state: paused; }
+    @keyframes scroll-track { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .resena-card {
+      background: var(--dark); border: 1.5px solid rgba(32,178,170,.2);
+      border-radius: 20px; padding: 32px 28px; width: 320px; flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+    .resena-stars { color: var(--teal); font-size: .9rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .resena-text { font-size: .875rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+    .resena-author { font-size: .8rem; font-weight: 600; color: var(--teal); letter-spacing: .5px; }
+
+    /* CONTACTO — fondo blanco */
+    #contacto { background: var(--white); }
+    #contacto .section-eyebrow { color: var(--teal); }
+    #contacto .section-title { color: var(--teal); }
+    #contacto .section-sub { color: #555; }
+    .contacto-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; max-width: 960px; margin: 0 auto; }
+    .contacto-info h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--black); margin-bottom: 24px; }
+    .contacto-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .contacto-details { display: flex; flex-direction: column; gap: 16px; }
+    .contacto-detail { display: flex; align-items: flex-start; gap: 12px; font-size: .9rem; color: #555; }
+    .contacto-detail a { color: #555 !important; }
+    .contacto-detail-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .map-wrap { border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(32,178,170,.12); border: 1.5px solid rgba(32,178,170,.2); }
+    .map-wrap iframe { display: block; width: 100%; height: 380px; border: none; }
+
+    /* FOOTER */
+    footer { background: var(--black); color: var(--muted); padding: 64px 24px 40px; border-top: 3px solid var(--teal); }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-logo { height: 64px; width: auto; margin-bottom: 16px; display: block; filter: brightness(0) invert(1); opacity: .8; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: .72rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li { font-size: .85rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--teal); }
+    .footer-bottom { max-width: 1000px; margin: 28px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: rgba(255,255,255,.25); flex-wrap: wrap; gap: 12px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      .contacto-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 700px) {
+      .servicios-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .footer-inner { grid-template-columns: 1fr; }
+      section { padding: 72px 20px; }
+      .horarios-box { padding: 32px 20px; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <a href="#inicio" class="nav-logo"><img src="logo.png" alt="HYGGE Centro de Fisioterapia y Pilates"></a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="https://wa.me/34616490090?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20en%20HYGGE%20Centro" class="btn btn-teal" target="_blank" rel="noopener" style="font-size:.78rem;padding:10px 22px;">Reservar Sesión</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" class="mobile-link">Inicio</a>
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#equipo" class="mobile-link">Equipo</a>
+  <a href="#resenas" class="mobile-link">Reseñas</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+  <a href="https://wa.me/34616490090?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20en%20HYGGE%20Centro" class="btn btn-teal" target="_blank" rel="noopener" style="margin-top:8px;">Reservar Sesión</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Zaragoza · Fisioterapia y Pilates</p>
+    <h1 class="hero-title">HYGGE<br><em>CENTRO</em></h1>
+    <p class="hero-sub">Fisioterapia y Pilates de Calidad</p>
+    <p class="hero-tag">Recupera tu bienestar · Movimiento consciente</p>
+    <div class="hero-btn">
+      <a href="https://wa.me/34616490090?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20en%20HYGGE%20Centro" class="btn btn-teal" target="_blank" rel="noopener">Reservar Sesión</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
+      <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#0A0A0A"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ SERVICIOS ══ -->
+<section id="servicios">
+  <div class="container">
+    <p class="section-eyebrow reveal">Lo que ofrecemos</p>
+    <h2 class="section-title reveal">NUESTROS SERVICIOS</h2>
+    <p class="section-sub reveal">Tratamientos especializados para tu recuperación</p>
+    <div class="section-divider reveal"></div>
+    <div class="servicios-grid">
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🧘</span>
+        <h3 class="servicio-title">Fisioterapia General</h3>
+        <p class="servicio-desc">Tratamiento profesional de lesiones, dolor y recuperación funcional. Técnicas manuales, terapias avanzadas y ejercicio terapéutico personalizado.</p>
+        <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20informarme%20sobre%20fisioterapia" class="servicio-link" target="_blank">Más info</a>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">💪</span>
+        <h3 class="servicio-title">Pilates Terapéutico</h3>
+        <p class="servicio-desc">Pilates enfocado en rehabilitación, fortalecimiento profundo y corrección postural. Ideal para prevención y recuperación de lesiones.</p>
+        <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20informarme%20sobre%20Pilates%20Terap%C3%A9utico" class="servicio-link" target="_blank">Más info</a>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">👥</span>
+        <h3 class="servicio-title">Clases Presenciales</h3>
+        <p class="servicio-desc">Grupos reducidos de máximo 8 personas para una atención cercana y personalizada. Aprende en un ambiente cálido y profesional.</p>
+        <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20informarme%20sobre%20las%20clases%20presenciales" class="servicio-link" target="_blank">Más info</a>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🌐</span>
+        <h3 class="servicio-title">Clases Online</h3>
+        <p class="servicio-desc">Sesiones en directo desde casa con la misma calidad y atención que en el centro. Únete desde donde estés.</p>
+        <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20informarme%20sobre%20las%20clases%20online" class="servicio-link" target="_blank">Más info</a>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🎯</span>
+        <h3 class="servicio-title">Tratamientos Personalizados</h3>
+        <p class="servicio-desc">Sesiones individuales adaptadas completamente a tus necesidades, limitaciones y objetivos específicos de recuperación.</p>
+        <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20un%20tratamiento%20personalizado" class="servicio-link" target="_blank">Reservar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NUESTRO EQUIPO ══ -->
+<section id="equipo">
+  <div class="container">
+    <div class="equipo-grid">
+      <div class="equipo-img-wrap reveal">
+        <img src="equipo.png" alt="Equipo HYGGE Centro de Fisioterapia" class="equipo-img">
+      </div>
+      <div class="equipo-content">
+        <p class="section-eyebrow reveal">Quiénes somos</p>
+        <h2 class="section-title reveal">NUESTRO<br>EQUIPO</h2>
+        <div class="section-divider reveal"></div>
+        <p class="reveal">En HYGGE trabajamos como un equipo comprometido con tu bienestar. Nuestros profesionales están formados continuamente para ofrecerte los mejores tratamientos y un trato cálido y personalizado.</p>
+        <p class="reveal">Cada miembro de nuestro equipo aporta su especialización y experiencia para que tu proceso de recuperación sea eficaz, seguro y adaptado a tus necesidades. Nos preocupamos por el detalle en cada sesión.</p>
+        <p class="reveal">Creemos en la importancia del acompañamiento personalizado: no solo tratamos lesiones, sino que guiamos a cada paciente en su camino hacia el bienestar, escuchando y adaptando cada tratamiento a su evolución.</p>
+        <div class="equipo-badges reveal">
+          <span class="equipo-badge">⭐ 5/5 en Google</span>
+          <span class="equipo-badge">Equipo Titulado</span>
+          <span class="equipo-badge">Formación Continua</span>
+          <span class="equipo-badge">Trato Personalizado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EL CENTRO ══ -->
+<section id="centro">
+  <div class="container">
+    <div class="centro-inner">
+      <p class="section-eyebrow reveal">Nuestras instalaciones</p>
+      <h2 class="section-title reveal">NUESTRO ESPACIO</h2>
+      <p class="section-sub reveal">Un lugar pensado para tu recuperación</p>
+      <div class="section-divider reveal"></div>
+      <img src="centro.jpg" alt="HYGGE Centro de Fisioterapia" class="centro-img reveal">
+      <p class="centro-text reveal">HYGGE Centro está diseñado para ofrecerte comodidad, profesionalismo y un ambiente cálido. Nuestro espacio es moderno, limpio y equipado con todo lo necesario para tu tratamiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HORARIOS ══ -->
+<section id="horarios" style="background:var(--dark2);">
+  <div class="container">
+    <p class="section-eyebrow reveal">Cuándo encontrarnos</p>
+    <h2 class="section-title reveal">HORARIOS</h2>
+    <p class="section-sub reveal">Flexibilidad para tu agenda</p>
+    <div class="section-divider reveal"></div>
+    <p class="horarios-info reveal">Contáctanos para conocer horarios específicos y disponibilidad de citas.</p>
+    <div class="horarios-box reveal">
+      <div class="horarios-row"><span class="horarios-dia">Lunes</span><span class="horarios-hora">Disponible</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Martes</span><span class="horarios-hora">Disponible</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Miércoles</span><span class="horarios-hora">Disponible</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Jueves</span><span class="horarios-hora">Disponible</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Viernes</span><span class="horarios-hora">Disponible</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Sábado</span><span class="horarios-hora" style="color:rgba(255,255,255,.2);font-style:italic;">Cerrado</span></div>
+      <div class="horarios-row"><span class="horarios-dia">Domingo</span><span class="horarios-hora" style="color:rgba(255,255,255,.2);font-style:italic;">Cerrado</span></div>
+    </div>
+    <div class="horarios-note reveal"><p>Grupos reducidos · Máximo 8 personas<br>Clases online disponibles · Cita previa recomendada</p></div>
+    <div style="text-align:center;margin-top:32px;" class="reveal">
+      <a href="https://wa.me/34616490090?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20en%20HYGGE%20Centro" class="btn btn-teal" target="_blank" rel="noopener">Consultar disponibilidad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESEÑAS ══ -->
+<section id="resenas">
+  <div class="container" style="max-width:100%;">
+    <p class="section-eyebrow reveal">Opiniones reales</p>
+    <h2 class="section-title reveal">LO QUE DICEN NUESTROS PACIENTES</h2>
+    <p class="section-sub reveal">⭐⭐⭐⭐⭐ 5/5 en Google</p>
+    <div class="section-divider reveal"></div>
+  </div>
+  <div class="resenas-track-wrap">
+    <div class="resenas-track" id="resenasTrack">
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Excelente atención. Olga es muy profesional y atenta. Desde la primera sesión noté mejoría en mi problema de espalda. Totalmente recomendado."</p><span class="resena-author">María González</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"He visitado varios centros de fisioterapia y HYGGE es el mejor. El trato es cercano y efectivo. Volvería sin dudarlo."</p><span class="resena-author">Juan Carlos López</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Las clases de Pilates con Olga son increíbles. Noté cambios desde las primeras sesiones. Muy profesional y dedicada."</p><span class="resena-author">Carmen Ruiz</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Recuperé mi movilidad gracias al tratamiento de Olga. Muy atenta a cada detalle y muy cercana. Lo recomiendo al 100%."</p><span class="resena-author">Fernando Martínez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Llevo varias semanas yendo a HYGGE y estoy muy contenta. El ambiente es muy agradable y Olga es excelente profesional."</p><span class="resena-author">Sofía Fernández</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Después de mi lesión, HYGGE fue mi salvación. Olga me ayudó a recuperarme de forma efectiva y segura."</p><span class="resena-author">Roberto Sánchez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Centro de fisioterapia muy profesional. Olga sabe exactamente qué necesita tu cuerpo. Muy recomendado."</p><span class="resena-author">Elena Díaz</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Excelente servicio. Olga es muy atenta y los resultados son evidentes. Definitivamente seguiré yendo."</p><span class="resena-author">Pablo García</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Las sesiones de Pilates en HYGGE han transformado mi postura y mi bienestar general. Muy contenta."</p><span class="resena-author">Marta Rodríguez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Profesionalidad y calidez en cada sesión. Olga es una excelente fisioterapeuta. Totalmente recomendable."</p><span class="resena-author">David Moreno</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"He probado varios centros pero HYGGE es diferente. Olga realmente se preocupa por tu recuperación."</p><span class="resena-author">Cristina López</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Sesiones muy efectivas. Olga combina técnica profesional con un trato muy humano. Muy satisfecho."</p><span class="resena-author">Andrés Álvarez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Recomiendo HYGGE a todos mis amigos. Olga es una profesional excepcional y muy dedicada."</p><span class="resena-author">Isabel Pérez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Después de años con dolor, HYGGE me devolvió la calidad de vida. Gracias a Olga y su profesionalidad."</p><span class="resena-author">Miguel Navarro</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Las clases de Pilates son dinámicas y efectivas. Olga siempre está atenta a corregir y adaptar según necesidades."</p><span class="resena-author">Sandra Torres</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Fisioterapeuta de excelencia. Olga sabe tratar cada caso de forma personalizada. Muy recomendado."</p><span class="resena-author">Francisco Ramírez</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Centro muy cómodo y acogedor. Olga tiene un don para hacer que te sientas bien desde la primera sesión."</p><span class="resena-author">Beatriz Castro</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Profesionalidad, dedicación y buenos resultados. HYGGE es mi centro de fisioterapia de confianza."</p><span class="resena-author">Javier Hernández</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Las sesiones con Olga son siempre productivas. Se nota que realmente le importa tu recuperación."</p><span class="resena-author">Ana Martín</span></div>
+      <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Centro excelente. Olga es una profesional de primera categoría. Sin duda volvería y lo recomiendo."</p><span class="resena-author">Luis Fernández</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="container">
+    <p class="section-eyebrow reveal">Empieza hoy</p>
+    <h2 class="section-title reveal">RESERVAR TU SESIÓN</h2>
+    <p class="section-sub reveal">Comienza tu recuperación hoy</p>
+    <div class="section-divider reveal"></div>
+    <div class="contacto-inner">
+      <div class="contacto-info reveal">
+        <h3>Hablemos</h3>
+        <div class="contacto-btns">
+          <a href="https://wa.me/34616490090?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20en%20HYGGE%20Centro" class="btn btn-teal" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.565 4.14 1.546 5.875L0 24l6.335-1.561A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 01-5.028-1.385l-.361-.214-3.727.977.994-3.63-.235-.374A9.785 9.785 0 012.182 12c0-5.42 4.398-9.818 9.818-9.818 5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+            WhatsApp
+          </a>
+          <a href="tel:+34616490090" class="btn btn-outline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            Llamar
+          </a>
+        </div>
+        <div class="contacto-details">
+          <div class="contacto-detail">
+            <span class="contacto-detail-icon">📍</span>
+            <span>Pº de Cuéllar, Nº 7, San José<br>50007 Zaragoza, España</span>
+          </div>
+          <div class="contacto-detail">
+            <span class="contacto-detail-icon">📞</span>
+            <a href="tel:+34616490090" style="color:var(--muted);text-decoration:none;">+34 616 49 00 90</a>
+          </div>
+          <div class="contacto-detail">
+            <span class="contacto-detail-icon">📸</span>
+            <a href="https://instagram.com/fisio.hygge" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;">@fisio.hygge</a>
+          </div>
+          <div class="contacto-detail">
+            <span class="contacto-detail-icon">🕐</span>
+            <span>Lunes a Viernes disponible<br>Cita previa recomendada</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2952!2d-0.8853077!3d41.6387942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDM4JzIwLjAiTiAwwrA1MycwNy4xIlc!5e0!3m2!1ses!2ses!4v1"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="HYGGE Centro en Google Maps">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.png" alt="HYGGE Centro" class="footer-logo">
+      <p>Recupera tu bienestar. Fisioterapia y Pilates de calidad en Zaragoza.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Fisioterapia General</a></li>
+        <li><a href="#servicios">Pilates Terapéutico</a></li>
+        <li><a href="#servicios">Clases Presenciales</a></li>
+        <li><a href="#servicios">Clases Online</a></li>
+        <li><a href="#servicios">Personalizados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+34616490090">+34 616 49 00 90</a></li>
+        <li><a href="https://instagram.com/fisio.hygge" target="_blank" rel="noopener">@fisio.hygge</a></li>
+        <li style="color:rgba(255,255,255,.3);font-size:.82rem;line-height:1.6;">Pº de Cuéllar, Nº 7<br>50007 Zaragoza</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 HYGGE Centro de Fisioterapia y Pilates · Zaragoza</span>
+    <a href="https://instagram.com/fisio.hygge" target="_blank" rel="noopener" style="color:rgba(255,255,255,.35);text-decoration:none;display:flex;align-items:center;gap:6px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link, .mobile-menu .btn').forEach(el => {
+    el.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Carrusel reseñas
+  const track = document.getElementById('resenasTrack');
+  track.innerHTML += track.innerHTML;
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(32,178,170,.15)' : 'none';
+  });
+</script>
+</body>
+</html>
